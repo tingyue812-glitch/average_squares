@@ -53,12 +53,18 @@ def convert_numbers(list_of_strings):
 
 
 if __name__ == "__main__":
-    weight_strings = ["1","1","1"]        
+      
     parser = argparse.ArgumentParser()
-    
+    parser.add_argument('--weights','-w',action='extend',nargs='*')
     parser.add_argument('number_strings', nargs='+')
     args = parser.parse_args()
     numbers_strings = args.number_strings
+    weight_strings = args.weights
+    if weight_strings is None:
+        weight_strings = []
+        for i in range(len(numbers_strings)):
+            weight_strings.append("1")
+
     numbers = convert_numbers(numbers_strings)
     weights = convert_numbers(weight_strings)
     
