@@ -60,14 +60,23 @@ if __name__ == "__main__":
     args = parser.parse_args()
     numbers_strings = args.number_strings
     weight_strings = args.weights
-    if weight_strings is None:
+    if numbers_strings[0][-4:] == ".txt":
+        with open(numbers_strings[0],"r") as n:
+            numbers = convert_numbers(n.readline().split())
+    else:
+        numbers = convert_numbers(numbers_strings)
+
+    if weight_strings[0][-4:] == ".txt":
+        with open(weight_strings[0],"r") as w:
+            weights = convert_numbers(w.readline().split())
+    elif weight_strings is None:
         weight_strings = []
         for i in range(len(numbers_strings)):
             weight_strings.append("1")
+        weights = convert_numbers(weight_strings)
+    else:
+        weights = convert_numbers(weight_strings)
 
-    numbers = convert_numbers(numbers_strings)
-    weights = convert_numbers(weight_strings)
-    
     result = average_of_squares(numbers, weights)
     
     print(result)
