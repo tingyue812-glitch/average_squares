@@ -1,3 +1,5 @@
+import argparse
+
 """Computation of weighted average of squares."""
 
 
@@ -29,7 +31,7 @@ def average_of_squares(list_of_numbers, list_of_weights=None):
         for number, weight
         in zip(list_of_numbers, effective_weights)
     ]
-    return sum(squares)
+    return sum(squares)/len(squares)
 
 
 def convert_numbers(list_of_strings):
@@ -51,9 +53,12 @@ def convert_numbers(list_of_strings):
 
 
 if __name__ == "__main__":
-    numbers_strings = ["1","2","4"]
     weight_strings = ["1","1","1"]        
+    parser = argparse.ArgumentParser()
     
+    parser.add_argument('number_strings', nargs='+')
+    args = parser.parse_args()
+    numbers_strings = args.number_strings
     numbers = convert_numbers(numbers_strings)
     weights = convert_numbers(weight_strings)
     
